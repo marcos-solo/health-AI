@@ -1,10 +1,35 @@
 /* =============================
+   DESIGN TOKENS
+============================= */
+:root {
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --secondary: #10b981;
+  --secondary-hover: #059669;
+  --bg-main: #f9fafb;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+/* =============================
    GLOBAL STYLES
 ============================= */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
 }
 
 /* =============================
@@ -14,44 +39,49 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #2c3e50;
-  padding: 15px 30px;
+  background-color: rgba(31, 41, 55, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 1rem 2rem;
   color: white;
   position: fixed;
   width: 100%;
   top: 0;
   left: 0;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow);
   z-index: 1000;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: bold;
+  font-size: 1.5rem;
+  font-weight: 700;
   margin: 0;
+  background: linear-gradient(to right, #60a5fa, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
 }
 
-.nav-links li {
-  display: inline;
-}
-
 .nav-links a {
   text-decoration: none;
-  color: white;
-  font-size: 16px;
-  transition: 0.3s;
+  color: #d1d5db;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .nav-links a:hover {
-  color: #1abc9c;
+  color: white;
 }
 
 /* =============================
@@ -59,42 +89,60 @@ body {
 ============================= */
 .landing-page {
   text-align: center;
-  padding: 100px 20px;
-  margin-top: 80px;
+  padding: 6rem 1rem;
+  max-width: 800px;
+  margin: 4rem auto 0;
 }
 
 .landing-page h1 {
-  font-size: 36px;
-  color: #2c3e50;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .landing-page p {
-  font-size: 18px;
-  color: #555;
-  max-width: 600px;
-  margin: 20px auto;
-  line-height: 1.6;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.75;
 }
 
 .get-started-btn {
-  padding: 12px 25px;
-  font-size: 18px;
+  padding: 0.875rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
   color: white;
-  background-color: #1abc9c;
+  background-color: var(--primary);
   border: none;
   cursor: pointer;
-  border-radius: 5px;
-  transition: 0.3s;
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
 }
 
 .get-started-btn:hover {
-  background-color: #16a085;
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.23);
 }
 
 /* =============================
    PAGE CONTENT STYLING
 ============================= */
 .content {
-  margin-top: 80px; /* Push content down to avoid overlap with navbar */
-  padding: 20px;
+  margin-top: 5rem;
+  padding: 2rem;
+  min-height: calc(100vh - 5rem);
+}
+
+/* Utility Card */
+.card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
